@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HauntList 🎃 — Halloween Party Planner</title>
+<meta name="description" content="HauntList — a spooky-good Halloween party planner. Guests, costumes, countdown and checklists, all in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ghosts" aria-hidden="true"><span>👻</span><span>👻</span><span>🦇</span><span>🕷️</span></div>
+
+<header class="hero">
+  <p class="eyebrow">🎃 Kiroween 2026 · Costume Contest 🎃</p>
+  <h1>HauntList</h1>
+  <p class="tagline">Your Halloween party, planned without the fright.</p>
+
+  <div class="party-box">
+    <label class="field">
+      <span>Party name</span>
+      <input id="party-name" type="text" maxlength="60" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Party date</span>
+      <input id="party-date" type="date">
+    </label>
+  </div>
+
+  <div class="countdown" aria-live="polite">
+    <div class="cd-cell"><span id="cd-days">–</span><small>days</small></div>
+    <div class="cd-cell"><span id="cd-hours">–</span><small>hours</small></div>
+    <div class="cd-cell"><span id="cd-mins">–</span><small>mins</small></div>
+    <div class="cd-cell"><span id="cd-secs">–</span><small>secs</small></div>
+  </div>
+  <p id="cd-message" class="cd-message"></p>
+  <p class="halloween-chip">🦇 <span id="halloween-count">…</span></p>
+</header>
+
+<main>
+  <!-- Guests -->
+  <section class="card" id="guests-section">
+    <h2>👻 Guest List</h2>
+    <form id="guest-form" class="inline-form" autocomplete="off">
+      <input id="guest-name" type="text" maxlength="40" placeholder="Guest name…" aria-label="Guest name">
+      <input id="guest-costume" type="text" maxlength="40" placeholder="Costume (optional)…" aria-label="Costume (optional)">
+      <button type="submit" class="btn btn-primary">＋ Add guest</button>
+    </form>
+    <p id="guest-hint" class="hint" hidden>Please type a guest name first. 👻</p>
+
+    <div class="row-between">
+      <div class="filters" role="group" aria-label="Filter guests by RSVP">
+        <button class="chip-filter active" data-filter="all">All</button>
+        <button class="chip-filter" data-filter="going">Going ✓</button>
+        <button class="chip-filter" data-filter="maybe">Maybe ?</button>
+        <button class="chip-filter" data-filter="cant">Can't come ✕</button>
+      </div>
+      <p id="guest-count" class="count"></p>
+    </div>
+
+    <ul id="guest-list" class="list"></ul>
+    <p id="guest-empty" class="empty" hidden>No guests yet — summon your first victim… I mean, guest. 🎃</p>
+  </section>
+
+  <!-- Costume randomizer -->
+  <section class="card" id="randomizer-section">
+    <h2>🎲 Costume Idea Randomizer</h2>
+    <p class="muted">No costume yet? Let the spirits decide.</p>
+    <button id="summon-btn" class="btn btn-primary btn-big">🔮 Summon a costume idea</button>
+    <p id="costume-result" class="costume-result" aria-live="polite"></p>
+  </section>
+
+  <!-- Tasks -->
+  <section class="card" id="tasks-section">
+    <h2>🕷️ Party Prep Checklist</h2>
+    <form id="task-form" class="inline-form" autocomplete="off">
+      <input id="task-text" type="text" maxlength="80" placeholder="e.g. Buy pumpkins & candles…" aria-label="New task">
+      <button type="submit" class="btn btn-primary">＋ Add task</button>
+    </form>
+    <p id="task-hint" class="hint" hidden>Please type a task first. 🕷️</p>
+
+    <div class="progress-wrap">
+      <div class="progress" role="progressbar" aria-label="Tasks completed">
+        <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+      </div>
+      <p id="progress-label" class="count"></p>
+    </div>
+
+    <ul id="task-list" class="list"></ul>
+    <p id="task-empty" class="empty" hidden>Nothing to do yet — suspiciously calm for a haunted house…</p>
+  </section>
+</main>
+
+<footer>
+  <p class="muted">HauntList saves everything in your browser (localStorage). No account, no server, no tracking. 🎃</p>
+  <button id="reset-btn" class="btn btn-ghost">↺ Reset demo data</button>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
