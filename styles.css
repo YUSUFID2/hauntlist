@@ -140,6 +140,8 @@ main { padding-bottom: 8px; }
 .btn-primary { background: var(--orange); color: #1a0b00; font-weight: 700; }
 .btn-big { font-size: 1.05rem; padding: 12px 20px; }
 .btn-ghost { background: transparent; border-color: var(--panel-border); color: var(--muted); }
+.btn-sm { padding: 6px 12px; font-size: .85rem; }
+.row-end { display: flex; align-items: center; gap: 10px; }
 
 .hint { color: var(--orange-soft); margin: 8px 0 0; font-size: .9rem; }
 .empty { color: var(--muted); font-style: italic; }

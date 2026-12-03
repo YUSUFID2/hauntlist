@@ -190,6 +190,56 @@ function render() {
   updateHalloweenChip();
 }
 
+/* ---------- export ---------- */
+
+function exportList() {
+  var RSVP_TEXT = { going: 'Going', maybe: 'Maybe', cant: "Can't come" };
+  var lines = [];
+  lines.push('HauntList — Party Summary');
+  lines.push('=========================');
+  lines.push('Party : ' + (state.partyName || 'Unnamed Party'));
+  lines.push('Date  : ' + (state.partyDate || 'TBD'));
+  lines.push('');
+
+  lines.push('GUESTS (' + state.guests.length + ')');
+  lines.push('-------');
+  if (state.guests.length === 0) {
+    lines.push('No guests yet');
+  } else {
+    state.guests.forEach(function (g, i) {
+      var costume = g.costume ? g.costume : '(no costume)';
+      lines.push(
+        (i + 1) + '. ' + g.name +
+        ' | Costume: ' + costume +
+        ' | RSVP: ' + (RSVP_TEXT[g.rsvp] || g.rsvp)
+      );
+    });
+  }
+  lines.push('');
+
+  lines.push('TASKS (' + state.tasks.length + ')');
+  lines.push('------');
+  if (state.tasks.length === 0) {
+    lines.push('No tasks yet');
+  } else {
+    state.tasks.forEach(function (t, i) {
+      lines.push((i + 1) + '. [' + (t.done ? 'x' : ' ') + '] ' + t.text);
+    });
+  }
+  lines.push('');
+  lines.push('Exported by HauntList \u2014 everything stays in your browser. \uD83C\uDF83');
+
+  var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'hauntlist.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 /* ---------- countdown ---------- */
 
 function updateCountdown() {
@@ -377,6 +427,9 @@ function init() {
     $('party-date').value = state.partyDate;
     render();
   });
+
+  // Export guest list
+  $('export-btn').addEventListener('click', exportList);
 
   render();
   setInterval(updateCountdown, 1000);
