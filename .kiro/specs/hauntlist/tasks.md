@@ -1,8 +1,9 @@
 # Tasks — HauntList (Kiroween 2026, Costume Contest)
 
-> Status is tracked here as the work lands. Kiro CLI is installed (3.7.1)
-> but its agent cannot run on this machine (not logged in — see
-> BUILD-REPORT.md). Tasks were executed manually by the developer, in order.
+> Status is tracked here as the work lands. Tasks 1–9 were executed manually
+> by the developer, in order. Kiro credits (4,000, bonus kiroween2-6) were
+> redeemed 3 Dec 2026 and the Kiro agent login was completed the same day —
+> Task 10 is the first task executed by the Kiro agent.
 
 - [x] 1. Create project skeleton
   - [x] 1.1 Create folder `kiroween-hauntlist/` with `.kiro/specs/hauntlist/`,
@@ -44,3 +45,8 @@
   - [x] 9.2 LICENSE (Apache-2.0)
   - [x] 9.3 .gitignore that does NOT exclude `/.kiro` (verified)
   - [x] 9.4 BUILD-REPORT.md (what was built, Kiro CLI status, gaps before submit)
+
+- [x] 10. Export guest list (Requirement 7) — Kiro agent task (Dec 2026)
+  - [x] 10.1 "Export list" button in the guest section; downloads a plain-text party summary (party name + date, guests with name/costume/RSVP, tasks with done state) as `hauntlist.txt` via a Blob download, no network
+  - [x] 10.2 Empty guest list: button still works (exports party name/date + "No guests yet" line)
+  - [x] 10.3 Verify: `node --check` on app.js; headless-Chromium test — click Export, assert a download/blob is produced and content matches the visible list; mobile-width check (~390px, no overflow)

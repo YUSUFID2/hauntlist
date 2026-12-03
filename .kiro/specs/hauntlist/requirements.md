@@ -127,3 +127,13 @@ so the demo is frictionless.
    decoration (no copyrighted images, fonts, music or third-party assets).
 3. WHEN the viewport is narrow (mobile ~360px), THE app SHALL remain usable
    (layout stacks, no horizontal scrolling, buttons reachable).
+
+### Requirement 7 — Export guest list
+
+**User Story:** As a party host, I want to export my guest list, so I can share the party plan outside the browser.
+
+#### Acceptance Criteria
+
+1. WHEN the host clicks "Export list", THE app SHALL download a plain-text file `hauntlist.txt` containing the party name + date, every guest (name, costume, RSVP), and every task (text, done or not).
+2. WHEN the guest list is empty, THE app SHALL still export the file with the party name + date and a "No guests yet" line.
+3. WHEN the export runs, THE app SHALL NOT make any network request (the file is generated locally via a Blob).
